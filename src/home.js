@@ -1,114 +1,141 @@
-import { useNavigate } from "react-router-dom";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
-  const navigate = useNavigate();
-
   const styles = {
     container: {
       fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-      backgroundImage: "url('https://images.unsplash.com/photo-1552566626-52f8b828add9')",
+      backgroundImage:
+        "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9')",
       backgroundSize: "cover",
       backgroundPosition: "center",
       backgroundRepeat: "no-repeat",
       minHeight: "100vh",
       display: "flex",
-      flexDirection: "row",
-      alignItems: "center",
       justifyContent: "center",
-      padding: "0 5%",
-      boxSizing: "border-box",
+      alignItems: "center",
+      padding: "40px 5%",
+      backgroundAttachment: "fixed",
+      animation: "fadeIn 1.2s ease forwards",
+      opacity: 0,
     },
 
-    textContainer: {
-      width: "55%",
-      padding: "55px",
-      backgroundColor: "rgba(255, 255, 255, 0.85)",
+    glassBox: {
+      width: "75%",
+      maxWidth: "950px",
+      padding: "45px",
+      background: "rgba(255,255,255,0.12)",
       borderRadius: "20px",
-      boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
-      margin: "auto",
+      backdropFilter: "blur(10px)",
+      boxShadow: "0 15px 40px rgba(0,0,0,0.3)",
+      color: "white",
       textAlign: "center",
-      animation: "fadeIn 1.4s ease forwards",
+      animation: "fadeInUp 1.4s ease forwards",
       opacity: 0,
     },
 
     title: {
-      fontSize: "52px",
+      fontSize: "55px",
       fontWeight: "900",
-      textAlign: "center",
-      marginBottom: "20px",
-      color: "#000",
+      marginBottom: "25px",
+      color: "#fff",
+      textShadow: "0 0 10px rgba(255,255,255,0.35)",
     },
 
     subtitle: {
-      fontSize: "22px",
-      textAlign: "center",
-      maxWidth: "600px",
-      margin: "0 auto 30px auto",
-      color: "#555",
-      lineHeight: "1.7",
+      fontSize: "24px",
+      lineHeight: "1.8",
+      marginBottom: "35px",
+      color: "#eaeaea",
       fontStyle: "italic",
+    },
+
+    textBlock: {
+      fontSize: "20px",
+      lineHeight: "1.8",
+      color: "#f1f1f1",
+      marginBottom: "35px",
+      padding: "0 10px",
     },
 
     btn: {
       padding: "15px 40px",
-      background: "#ff8500", // 🔥 NEW BUTTON COLOR
+      background: "#d4a017",
       color: "white",
-      fontSize: "20px",
-      border: "none",
-      borderRadius: "14px",
-      cursor: "pointer",
+      fontSize: "22px",
       fontWeight: "700",
+      border: "none",
+      borderRadius: "15px",
+      cursor: "pointer",
       marginTop: "20px",
-      boxShadow: "0 4px 20px rgba(0,0,0,0.25)",
-      transition: "0.3s ease",
+      boxShadow: "0 4px 25px rgba(0,0,0,0.3)",
+      transition: "0.3s",
     },
   };
+  const navigate = useNavigate();
+
 
   return (
     <>
       <style>
         {`
-          body, html {
-            padding: 0;
-            margin: 0;
-          }
-
-          @keyframes bgAnimate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-          }
-
           @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); opacity: 1; }
+            from { opacity: 0; }
+            to { opacity: 1; }
           }
 
-          /* 🔥 BUTTON HOVER */
+          @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+
           .homeBtn:hover {
             transform: scale(1.07);
-            background: #e67300;
+            background: #b58912; 
             box-shadow: 0 6px 25px rgba(0,0,0,0.35);
           }
         `}
       </style>
 
       <div style={styles.container}>
-        <div style={styles.textContainer}>
+        <div style={styles.glassBox}>
+          
+          {/* Main Title */}
           <h1 style={styles.title}>Welcome to CASA FOOD</h1>
 
+         
           <p style={styles.subtitle}>
-            Taste the best dishes in Morocco — fresh, delicious, and made with love.
+            Discover the rich flavors of Morocco blended with modern gastronomy,
+            served with passion in the heart of Casablanca.
           </p>
 
-          <button
-            style={styles.btn}
-            className="homeBtn"
+          
+          <p style={styles.textBlock}>
+            At <strong>CASA FOOD</strong>, we take pride in offering a refined 
+            dining experience inspired by Morocco’s most iconic culinary traditions.
+            From the comforting warmth of <em>Harira</em> to the famous 
+            <em> Tanjia Marrakchia</em>, every dish is prepared using authentic 
+            ingredients and slow-cooked techniques passed down through generations.
+          </p>
+
+          <p style={styles.textBlock}>
+            Our chefs combine classic Moroccan recipes with a modern touch, 
+            creating a unique experience similar to the country’s top restaurants 
+            such as <strong>Al Fassia</strong>, <strong>Le Riad</strong>, and 
+            <strong> Dar Yacout</strong>.  
+            Whether you're joining us for a family dinner or a special celebration, 
+            we promise unforgettable flavors and warm Moroccan hospitality.
+          </p>
+
+
+          <button className="homeBtn" style={styles.btn}
             onClick={() => navigate("/menu")}
+
+          
           >
             Explore Menu 🍽️
           </button>
+
         </div>
       </div>
     </>

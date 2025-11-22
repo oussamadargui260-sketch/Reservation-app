@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 export default function Contact() {
   const [name, SetName] = useState("");
@@ -8,163 +8,205 @@ export default function Contact() {
   const [date, SetDate] = useState("");
   const [message, SetMessage] = useState("");
 
+  const [errorMsg, setErrorMsg] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
+
+  const [reservations, setReservations] = useState([]);
+
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem("reservations")) || [];
+    setReservations(stored);
+  }, []);
+
   function Handlesubmit(e) {
     e.preventDefault();
+    setErrorMsg("");
+    setSuccessMsg("");
+
+   
     if (!name || !email || !number || !heure || !date) {
-      alert("ERROR: all fields required");
-      return false;
+      setErrorMsg("Please fill in all fields before submitting.");
+      return;
     }
 
-    alert("Reservation sent!");
-    return true;
+    
+    const exists = reservations.some(
+      (r) => r.name.toLowerCase() === name.toLowerCase() && r.email === email
+    );
+
+    if (exists) {
+      setErrorMsg("A reservation with this name and email already exists.");
+      return;
+    }
+
+    
+    const newReservation = { name, email, number, heure, date, message };
+
+    const updated = [...reservations, newReservation];
+    setReservations(updated);
+    localStorage.setItem("reservations", JSON.stringify(updated));
+
+    setSuccessMsg("Reservation sent successfully! ✔");
+    SetName("");
+    SetEmail("");
+    SetNumber("");
+    SetHeure("");
+    SetDate("");
+    SetMessage("");
   }
 
   return (
-    <div style={styles.container}>
-      <style>{keyframes}</style>
+    <>
+      <style>
+        {`
+          @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+        `}
+      </style>
 
-      <h1 style={styles.title}>Contact Us - Make a Reservation</h1>
+      <div style={styles.container}>
+        <div style={styles.glassBox}>
+          <h1 style={styles.title}>Make a Reservation</h1>
 
-      <form style={styles.formStyle} onSubmit={Handlesubmit}>
-        <div style={styles.fieldStyle}>
-          <label style={styles.labelStyle}>Full Name</label>
-          <input
-            type="text"
-            style={styles.inputStyle}
-            onChange={(e) => SetName(e.target.value)}
-            value={name}
-          />
+         
+          {errorMsg && <p style={styles.error}>{errorMsg}</p>}
+
+          
+          {successMsg && <p style={styles.success}>{successMsg}</p>}
+
+          <form style={styles.formStyle} onSubmit={Handlesubmit}>
+            <div style={styles.fieldStyle}>
+              <label style={styles.labelStyle}>Full Name</label>
+              <input
+                type="text"
+                style={styles.inputStyle}
+                onChange={(e) => SetName(e.target.value)}
+                value={name}
+              />
+            </div>
+
+            <div style={styles.fieldStyle}>
+              <label style={styles.labelStyle}>Email</label>
+              <input
+                type="email"
+                style={styles.inputStyle}
+                onChange={(e) => SetEmail(e.target.value)}
+                value={email}
+              />
+            </div>
+
+            <div style={styles.fieldStyle}>
+              <label style={styles.labelStyle}>Number of Persons</label>
+              <input
+                type="number"
+                style={styles.inputStyle}
+                onChange={(e) => SetNumber(e.target.value)}
+                value={number}
+              />
+            </div>
+
+            <div style={styles.smallRow}>
+              <div style={{ ...styles.fieldStyle, flex: 1 }}>
+                <label style={styles.labelStyle}>Hour</label>
+                <input
+                  type="time"
+                  style={styles.inputStyle}
+                  onChange={(e) => SetHeure(e.target.value)}
+                  value={heure}
+                />
+              </div>
+
+              <div style={{ ...styles.fieldStyle, flex: 1 }}>
+                <label style={styles.labelStyle}>Date</label>
+                <input
+                  type="date"
+                  style={styles.inputStyle}
+                  onChange={(e) => SetDate(e.target.value)}
+                  value={date}
+                />
+              </div>
+            </div>
+
+            <div style={styles.fieldStyle}>
+              <label style={styles.labelStyle}>Message</label>
+              <textarea
+                style={{ ...styles.inputStyle, minHeight: "80px" }}
+                onChange={(e) => SetMessage(e.target.value)}
+                value={message}
+              />
+            </div>
+
+            <button className="contactBtn" style={styles.buttonStyle}>
+              Send Reservation
+            </button>
+          </form>
         </div>
-
-        <div style={styles.fieldStyle}>
-          <label style={styles.labelStyle}>Email</label>
-          <input
-            type="email"
-            style={styles.inputStyle}
-            onChange={(e) => SetEmail(e.target.value)}
-            value={email}
-          />
-        </div>
-
-        <div style={styles.fieldStyle}>
-          <label style={styles.labelStyle}>Number of Persons</label>
-          <input
-            type="number"
-            style={styles.inputStyle}
-            onChange={(e) => SetNumber(e.target.value)}
-            value={number}
-          />
-        </div>
-
-        <div style={styles.fieldStyle}>
-          <label style={styles.labelStyle}>Hour</label>
-          <input
-            type="time"
-            style={styles.inputStyle}
-            onChange={(e) => SetHeure(e.target.value)}
-            value={heure}
-          />
-        </div>
-
-        <div style={styles.fieldStyle}>
-          <label style={styles.labelStyle}>Date of Reservation</label>
-          <input
-            type="date"
-            style={styles.inputStyle}
-            onChange={(e) => SetDate(e.target.value)}
-            value={date}
-          />
-        </div>
-
-        <div style={styles.fieldStyle}>
-          <label style={styles.labelStyle}>Message</label>
-          <textarea
-            style={{
-              ...styles.inputStyle,
-              resize: "vertical",
-              minHeight: "80px",
-            }}
-            onChange={(e) => SetMessage(e.target.value)}
-            value={message}
-          />
-        </div>
-
-        <button style={styles.buttonStyle}>Send Reservation</button>
-      </form>
-    </div>
+      </div>
+    </>
   );
 }
 
-const keyframes = `
-  @keyframes fadeIn {
-    from { opacity: 0 }
-    to { opacity: 1 }
-  }
-
-  @keyframes slideDown {
-    0% { opacity: 0; transform: translateY(-40px) }
-    100% { opacity: 1; transform: translateY(0) }
-  }
-
-  @keyframes scaleIn {
-    0% { transform: scale(0.7); opacity: 0 }
-    100% { transform: scale(1); opacity: 1 }
-  }
-
-  @keyframes breathing {
-    0% { box-shadow: 0 0 15px rgba(255,165,0,0.2) }
-    50% { box-shadow: 0 0 25px rgba(255,165,0,0.4) }
-    100% { box-shadow: 0 0 15px rgba(255,165,0,0.2) }
-  }
-
-  @keyframes pulse {
-    0% { transform: scale(1) }
-    50% { transform: scale(1.05) }
-    100% { transform: scale(1) }
-  }
-`;
-
 const styles = {
   container: {
-    padding: "50px 10%",
-    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+    fontFamily: "'Segoe UI', sans-serif",
     backgroundImage:
-      "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4')",
+      "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4')",
     backgroundSize: "cover",
     backgroundPosition: "center",
-    backgroundAttachment: "fixed",
     minHeight: "100vh",
+    padding: "40px 5%",
     display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
     justifyContent: "center",
-    animation: "fadeIn 1.2s ease",
-    color: "#fff",
+    alignItems: "center",
+  },
+
+  glassBox: {
+    width: "75%",
+    maxWidth: "900px",
+    padding: "40px",
+    background: "rgba(255,255,255,0.12)",
+    borderRadius: "20px",
+    backdropFilter: "blur(12px)",
+    boxShadow: "0 15px 40px rgba(0,0,0,0.3)",
+    animation: "fadeInUp 1.1s ease",
   },
 
   title: {
+    fontSize: "45px",
+    color: "white",
     textAlign: "center",
-    marginBottom: "30px",
-    fontSize: "2.7em",
-    color: "#ffa500",
-    textShadow: "2px 2px 4px rgba(0,0,0,0.8)",
     fontWeight: "900",
-    animation: "slideDown 1s ease",
+  },
+
+  error: {
+    background: "rgba(255, 0, 0, 0.25)",
+    padding: "10px",
+    color: "#ff6b6b",
+    borderRadius: "10px",
+    textAlign: "center",
+    marginBottom: "15px",
+    fontSize: "18px",
+    fontWeight: "700",
+  },
+
+  success: {
+    background: "rgba(0, 255, 120, 0.25)",
+    padding: "10px",
+    color: "#4ef58c",
+    borderRadius: "10px",
+    textAlign: "center",
+    marginBottom: "15px",
+    fontSize: "18px",
+    fontWeight: "700",
   },
 
   formStyle: {
-    width: "480px",
-    maxWidth: "90%",
-    padding: "30px",
-    background: "rgba(20, 20, 20, 0.95)",
-    borderRadius: "20px",
-    border: "2px solid #ffa500",
-    boxShadow: "0 10px 35px rgba(0,0,0,0.7)",
     display: "flex",
     flexDirection: "column",
     gap: "20px",
-    animation: "scaleIn 0.7s ease",
-    animationFillMode: "forwards",
   },
 
   fieldStyle: {
@@ -174,33 +216,34 @@ const styles = {
   },
 
   labelStyle: {
+    color: "#fdf8f0",
     fontWeight: "700",
-    color: "#ffa500",
     fontSize: "1.1em",
   },
 
   inputStyle: {
-    padding: "12px",
-    borderRadius: "10px",
-    border: "2px solid #333",
-    outline: "none",
+    padding: "14px",
+    borderRadius: "12px",
+    border: "2px solid rgba(255,255,255,0.25)",
+    background: "rgba(0,0,0,0.35)",
+    color: "white",
     fontSize: "16px",
-    transition: "0.3s",
-    backgroundColor: "#2a2a2a",
-    color: "#fff",
-    boxShadow: "0 0 0px rgba(255,165,0,0)",
+  },
+
+  smallRow: {
+    display: "flex",
+    gap: "15px",
   },
 
   buttonStyle: {
     padding: "15px",
-    backgroundColor: "#ffa500",
-    color: "#000",
+    backgroundColor: "#d4a017",
+    color: "white",
     border: "none",
-    borderRadius: "10px",
-    fontSize: "18px",
-    fontWeight: "700",
+    borderRadius: "12px",
+    fontSize: "20px",
     cursor: "pointer",
-    transition: "0.3s",
-    animation: "breathing 3s infinite ease-in-out",
+    fontWeight: "700",
+    marginTop: "10px",
   },
 };

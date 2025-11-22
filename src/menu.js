@@ -24,9 +24,9 @@ export default function Menu() {
       category: "Burgers",
       items: [
         { name: "Beef Burger", price: "55 MAD", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd" },
-        { name: "Cheeseburger", price: "60 MAD", image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add" }, // Changed to a working cheeseburger image
+        { name: "Cheeseburger", price: "60 MAD", image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add" },
         { name: "Veggie Burger", price: "50 MAD", image: "https://images.unsplash.com/photo-1520072959219-c595dc870360" },
-        { name: "Shawarma", price: "55 MAD", image: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d" }
+        { name: "Burger", price: "55 MAD", image: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d" }
       ]
     },
     {
@@ -41,7 +41,7 @@ export default function Menu() {
     {
       category: "Other Main Dishes",
       items: [
-        { name: "Pasta Primavera", price: "75 MAD", image: "https://images.unsplash.com/photo-1551892376-2c0e7b8b8b8b" }, // Changed to a working pasta image
+        { name: "Pasta Primavera", price: "75 MAD", image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601" },
         { name: "Grilled Salmon", price: "150 MAD", image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288" },
         { name: "Lamb Steak Plate", price: "85 MAD", image: "https://images.unsplash.com/photo-1544025162-d76694265947" },
         { name: "Vegetable Stir Fry", price: "60 MAD", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd" }
@@ -53,7 +53,7 @@ export default function Menu() {
         { name: "Chocolate Cake", price: "95 MAD", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587" },
         { name: "Cheesecake", price: "28 MAD", image: "https://images.unsplash.com/photo-1478144592103-25e218a04891" },
         { name: "Tiramisu", price: "55 MAD", image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9" },
-        { name: "Orange Salad", price: "45 MAD", image: "https://images.unsplash.com/photo-1551024506-0bccd828d307" }
+        { name: "Orange Dessert", price: "45 MAD", image: "https://images.unsplash.com/photo-1546548970-71785318a17b" }
       ]
     },
     {
@@ -67,10 +67,8 @@ export default function Menu() {
     }
   ];
 
-  // State to track which categories are open (using a Set for easy toggling)
   const [openCategories, setOpenCategories] = useState(new Set());
 
-  // Function to toggle a category's open state
   const toggleCategory = (category) => {
     const newOpenCategories = new Set(openCategories);
     if (newOpenCategories.has(category)) {
@@ -116,7 +114,7 @@ export default function Menu() {
         }
 
         .items-container.open {
-          max-height: 2000px; /* Adjust based on content */
+          max-height: 2000px;
           opacity: 1;
         }
 
@@ -132,18 +130,18 @@ export default function Menu() {
 
         {menu.map((cat, i) => (
           <div key={i} style={{ ...styles.categoryContainer, animation: "fadeIn 1s ease forwards" }}>
-            <h2 
+            <h2
               style={{
                 ...styles.categoryTitle,
-                color: openCategories.has(cat.category) ? '#000' : '#fff' // Change color to black when selected (open)
-              }} 
+                color: openCategories.has(cat.category) ? '#fff' : '#ffa500'
+              }}
               className="category-title"
               onClick={() => toggleCategory(cat.category)}
             >
               {cat.category} {openCategories.has(cat.category) ? "▼" : "▶"}
             </h2>
 
-            <div 
+            <div
               className={`items-container ${openCategories.has(cat.category) ? "open" : "closed"}`}
               style={styles.itemsContainer}
             >
@@ -175,14 +173,16 @@ const styles = {
   container: {
     padding: "40px 10%",
     fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-    backgroundImage: "url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5')",
+    backgroundImage:
+      "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundAttachment: "fixed",
     minHeight: "100vh",
     color: "#fff",
-    animation: "bgMove 18s ease-in-out infinite", 
+    animation: "bgMove 18s ease-in-out infinite",
   },
+
   title: {
     textAlign: "center",
     marginBottom: "40px",
@@ -191,6 +191,7 @@ const styles = {
     textShadow: "2px 2px 4px rgba(0,0,0,0.7)",
     fontWeight: "900",
   },
+
   categoryContainer: {
     marginBottom: "50px",
     width: "100%",
@@ -198,7 +199,12 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
+    background: "rgba(0,0,0,0.4)",
+    padding: "20px",
+    borderRadius: "15px",
+    backdropFilter: "blur(3px)",
   },
+
   categoryTitle: {
     marginBottom: "20px",
     borderBottom: "3px solid #ffa500",
@@ -208,16 +214,19 @@ const styles = {
     textShadow: "1px 1px 3px rgba(0,0,0,0.5)",
     fontWeight: "700",
   },
+
   itemsContainer: {
     width: "100%",
   },
+
   itemsGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)", // Changed to fixed 4 per row
+    gridTemplateColumns: "repeat(4, 1fr)",
     gap: "25px",
     width: "100%",
     justifyItems: "center",
   },
+
   itemCard: {
     width: "220px",
     background: "rgba(255, 255, 255, 0.95)",
@@ -228,20 +237,24 @@ const styles = {
     transition: "0.3s",
     cursor: "pointer",
   },
+
   itemImage: {
     width: "100%",
     height: "140px",
     objectFit: "cover",
   },
+
   itemDetails: {
     padding: "15px",
   },
+
   itemName: {
     margin: "0 0 8px 0",
     fontSize: "1.2em",
-    color: "#ffa500", // Changed from #333 to orange to match theme
+    color: "#ffa500",
     fontWeight: "600",
   },
+
   itemPrice: {
     color: "#ff5e00",
     fontWeight: "700",
